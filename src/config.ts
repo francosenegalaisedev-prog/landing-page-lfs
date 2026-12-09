@@ -9,9 +9,6 @@ export const site = {
 	telephoneFrance: { affichage: '(+33) 6 16 16 00 99', lien: 'tel:+33616160099' },
 	siege: 'Saly, Sénégal',
 
-	/** Adresse du site de Support Connecté (bouton « Visiter le site web ») : À RENSEIGNER. */
-	supportConnecteUrl: 'https://www.support-connecte.com',
-
 	/** Informations légales du pied de page et de la page Mentions légales. */
 	legal: {
 		raisonSociale: 'La Franco Sénégalaise SAS',
@@ -24,7 +21,7 @@ export const site = {
 
 	titre: 'La Franco-Sénégalaise | Maison mère : du pixel à l’espace physique',
 	description:
-		'La Franco-Sénégalaise : maison mère d’un groupe d’entreprises établi au Sénégal. Communication, marketing, informatique et impression, du digital au physique.',
+		'La Franco-Sénégalaise : maison mère d’un groupe d’entreprises établi au Sénégal. Marketing phygital, audiovisuel, communication, dispositifs phygitaux et développement informatique, du digital au physique.',
 } as const;
 
 /**

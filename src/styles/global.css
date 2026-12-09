@@ -14,8 +14,8 @@
    Utilisation : bg-noir, text-creme, border-trait-1, text-ambre, font-titre…
    ------------------------------------------------------------------ */
 @theme {
-	--font-sans: 'Inter', Arial, sans-serif;
-	--font-titre: 'Inter Tight', 'Inter', Arial, sans-serif;
+	--font-sans: 'Inter Variable', 'Inter', Arial, sans-serif;
+	--font-titre: 'Inter Tight Variable', 'Inter Tight', 'Inter Variable', Arial, sans-serif;
 	--font-accent: 'Cormorant Garamond', Georgia, serif;
 
 	/* Couleurs du logo */
@@ -55,8 +55,8 @@
 	--color-marketing-clair: #b3261e;
 	--color-audiovisuel: #f8c818;
 	--color-audiovisuel-clair: #7a5c00;
-	--color-impression: #e8875a;
-	--color-impression-clair: #a34a22;
+	--color-dispositifs: #e8875a;
+	--color-dispositifs-clair: #a34a22;
 
 	/* Largeur de contenu : max-w-page */
 	--container-page: 75rem;
@@ -115,9 +115,9 @@
 		--pole: var(--color-audiovisuel);
 		--pole-clair: var(--color-audiovisuel-clair);
 	}
-	[data-pole='impression'] {
-		--pole: var(--color-impression);
-		--pole-clair: var(--color-impression-clair);
+	[data-pole='dispositifs'] {
+		--pole: var(--color-dispositifs);
+		--pole-clair: var(--color-dispositifs-clair);
 	}
 }
 

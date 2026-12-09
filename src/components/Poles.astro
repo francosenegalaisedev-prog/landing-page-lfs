@@ -1,6 +1,6 @@
 ---
 /**
- * Nos expertises : quatre onglets (motif ARIA « tabs ») et notre méthode.
+ * Nos expertises : cinq onglets (motif ARIA « tabs ») et notre méthode.
  * Tous les panneaux sont dans le HTML, seul le premier est visible au chargement ;
  * scripts/poles.ts gère les clics, le clavier et les liens « pôle » du reste de la page (data-voir-pole).
  */
@@ -16,14 +16,14 @@ import Icone from './Icone.astro';
 				Tous nos métiers, <em class="accent tracking-normal text-ambre">sous un même toit.</em>
 			</h2>
 			<p class="max-w-[640px] text-[17px] leading-[1.6] text-pretty text-texte-2">
-				Quatre pôles partagés par nos marques, et mobilisés sur les projets menés avec nos partenaires.
+				Cinq pôles partagés par nos marques, et mobilisés sur les projets menés avec nos partenaires.
 			</p>
 		</div>
 
 		<div
 			role="tablist"
 			aria-label="Nos expertises"
-			class="grid grid-cols-4 gap-2.5 max-[861px]:grid-cols-2 max-[421px]:grid-cols-1"
+			class="grid grid-cols-5 gap-2.5 max-[861px]:grid-cols-2 max-[421px]:grid-cols-1"
 		>
 			{poles.map((pole, index) => (
 				<button
@@ -35,7 +35,7 @@ import Icone from './Icone.astro';
 					tabindex={index === 0 ? '0' : '-1'}
 					data-onglet={pole.id}
 					data-pole={pole.id}
-					class="group flex min-h-16 min-w-0 cursor-pointer items-center gap-3 rounded-[14px] border border-trait-1 bg-surface-2 px-3.5 py-3 text-left text-creme transition-colors duration-200 hover:not-aria-selected:border-trait-4 aria-selected:border-creme aria-selected:bg-creme aria-selected:text-noir"
+					class={`group flex min-h-16 min-w-0 cursor-pointer items-center gap-3 rounded-[14px] border border-trait-1 bg-surface-2 px-3.5 py-3 text-left text-creme transition-colors duration-200 hover:not-aria-selected:border-trait-4 aria-selected:border-creme aria-selected:bg-creme aria-selected:text-noir ${index === 4 ? 'max-[861px]:col-span-2 max-[421px]:col-span-1' : ''}`}
 				>
 					<span
 						aria-hidden="true"
@@ -62,27 +62,13 @@ import Icone from './Icone.astro';
 				data-pole={pole.id}
 				class="flex flex-col items-start gap-6 rounded-[22px] border border-t-[3px] border-trait-1 border-t-(--pole) bg-surface-1 p-[clamp(24px,3.4vw,48px)]"
 			>
-				{pole.sousPoles ? (
-					<div class="grid w-full grid-cols-2 gap-8 max-[761px]:grid-cols-1">
-						{pole.sousPoles.map((bloc) => (
-							<div data-pole={bloc.poleCouleur ?? pole.id} class="flex flex-col items-start gap-3.5">
-								<p class="text-[12.5px] font-semibold tracking-[0.14em] text-(--pole) uppercase">{bloc.surtitre}</p>
-								<h3 class="max-w-[840px] font-titre text-[clamp(26px,2.8vw,38px)] leading-[1.06] font-semibold tracking-[-0.025em] text-balance text-creme">
-									{bloc.titre}<em class="accent tracking-normal text-(--pole)">{bloc.titreAccent}</em>
-								</h3>
-								<p class="max-w-[680px] text-[16.5px] leading-[1.6] text-pretty text-texte-2">{bloc.texte}</p>
-							</div>
-						))}
-					</div>
-				) : (
-					<div class="flex flex-col items-start gap-[18px]">
-						<p class="text-[12.5px] font-semibold tracking-[0.14em] text-(--pole) uppercase">{pole.surtitre}</p>
-						<h3 class="max-w-[840px] font-titre text-[clamp(28px,3vw,42px)] leading-[1.06] font-semibold tracking-[-0.025em] text-balance text-creme">
-							{pole.titre}<em class="accent tracking-normal text-(--pole)">{pole.titreAccent}</em>
-						</h3>
-						<p class="max-w-[680px] text-[16.5px] leading-[1.6] text-pretty text-texte-2">{pole.texte}</p>
-					</div>
-				)}
+				<div class="flex flex-col items-start gap-[18px]">
+					<p class="text-[12.5px] font-semibold tracking-[0.14em] text-(--pole) uppercase">{pole.surtitre}</p>
+					<h3 class="max-w-[840px] font-titre text-[clamp(28px,3vw,42px)] leading-[1.06] font-semibold tracking-[-0.025em] text-balance text-creme">
+						{pole.titre}<em class="accent tracking-normal text-(--pole)">{pole.titreAccent}</em>
+					</h3>
+					<p class="max-w-[680px] text-[16.5px] leading-[1.6] text-pretty text-texte-2">{pole.texte}</p>
+				</div>
 
 				<ul aria-label={`Les services du ${pole.surtitre.toLowerCase()}`} class="flex flex-wrap gap-2">
 					{pole.services.map((service) => (

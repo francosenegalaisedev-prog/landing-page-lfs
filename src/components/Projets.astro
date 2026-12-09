@@ -1,15 +1,10 @@
 ---
-import { Image } from 'astro:assets';
+import logoBenn from '../assets/marques/benn-logotype-fond-sombre.svg';
+import logoLogcard from '../assets/marques/logcard-horizontal.svg';
 import logoNekk from '../assets/marques/nekk-carte.webp';
-import logoSupportConnecte from '../assets/marques/support-connecte.png';
 import logoTeranga from '../assets/marques/teranga-immobilier-blanc.png';
-import logoYeeg from '../assets/marques/yeeg-blanc.png';
-import { site } from '../config';
 import CarteProjet from './CarteProjet.astro';
 import PastillesPoles from './PastillesPoles.astro';
-
-// Tant que l'adresse n'est pas renseignée dans src/config.ts, le bouton reste sur la carte.
-const siteSupportConnecte = site.supportConnecteUrl || '#site-support-connecte';
 ---
 
 <section id="marques" aria-labelledby="t-marques" class="gouttiere section-y bg-creme text-noir">
@@ -29,42 +24,50 @@ const siteSupportConnecte = site.supportConnecteUrl || '#site-support-connecte';
 		<div class="flex flex-col gap-4">
 			<div class="flex flex-wrap gap-4">
 				<article
-					id="marque-yeeg"
-					aria-labelledby="t-yeeg"
-					class="effet-carte flex min-w-0 flex-[1.7_1_520px] flex-wrap items-end justify-between gap-x-10 gap-y-7 rounded-[18px] bg-black p-[clamp(26px,3.4vw,48px)] text-white"
+					id="marque-benn"
+					aria-labelledby="t-benn"
+					class="effet-carte flex min-w-0 flex-[1.7_1_520px] flex-wrap items-end justify-between gap-x-10 gap-y-7 rounded-[18px] bg-[#141414] p-[clamp(26px,3.4vw,48px)] text-white"
 				>
 					<div class="flex min-w-0 flex-[1_1_320px] flex-col items-start gap-4">
-						<Image src={logoYeeg} alt="YÉEG" widths={[130, 260]} sizes="clamp(90px, 9vw, 130px)" class="block h-[clamp(36px,3.4vw,48px)] w-auto" />
+						<img src={logoBenn.src} width={logoBenn.width} height={logoBenn.height} alt="benn" class="block h-[clamp(40px,3.4vw,48px)] w-auto" />
 						<div class="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
 							<span class="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-[0.12em] text-white uppercase">
-								<span aria-hidden="true" class="block size-2 rounded-full bg-[#e30613]"></span>Communication et stratégie haut de gamme
+								<span aria-hidden="true" class="block size-2 rounded-full bg-[#d4702a]"></span>Agence de communication phygitale
 							</span>
 						</div>
-						<h3 id="t-yeeg" class="font-titre text-[clamp(24px,2.4vw,32px)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-white">
-							Stratégie et communication pour le luxe, le haut de gamme et les grands comptes.
+						<h3 id="t-benn" class="font-titre text-[clamp(24px,2.4vw,32px)] leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-white">
+							Boostez votre visibilité, vos résultats et votre expérience client.
 						</h3>
-						<p class="max-w-[520px] text-[16px] leading-[1.6] text-[#cfcfcf]">Agence de communication 360&nbsp;: stratégie, images et contenus sur mesure.</p>
-						<PastillesPoles poles={['communication', 'marketing']} theme="noir" />
+						<p class="max-w-[520px] text-[16px] leading-[1.6] text-[#cfcfcf]">
+							Concevoir et déployer des expériences qui relient vos lieux à vos outils numériques. Son atelier de Saly conçoit, imprime, encode et pose.
+						</p>
+						<PastillesPoles poles={['marketing', 'audiovisuel', 'communication', 'dispositifs', 'informatique']} theme="noir" />
 					</div>
 					<div class="flex min-w-0 flex-[0_1_220px] flex-col items-start gap-3">
-						<span aria-hidden="true" class="block h-2 w-14 -skew-x-34 bg-[#e30613]"></span>
-						<p lang="wo" class="font-accent text-[clamp(28px,2.5vw,36px)] leading-[1.06] font-medium text-white italic">«&nbsp;Dox dem fima beuge yegg&nbsp;»</p>
+						<!-- Les cinq fûts de benn, dans l'ordre du logo (teintes pour fond sombre) -->
+						<span aria-hidden="true" class="flex items-end gap-1.5">
+							<span class="block h-6 w-1.5 bg-[#d4702a]"></span>
+							<span class="block h-6 w-1.5 bg-[#ddaa5c]"></span>
+							<span class="block h-6 w-1.5 bg-[#c8583a]"></span>
+							<span class="block h-6 w-1.5 bg-[#4f9175]"></span>
+							<span class="block h-6 w-1.5 bg-[#6c82d4]"></span>
+						</span>
+						<p class="font-titre text-[23px] leading-[1.15] font-medium tracking-[-0.015em] text-balance text-white">Première agence phygitale au Sénégal</p>
 					</div>
 				</article>
 
 				<CarteProjet
-					id="marque-sc"
-					titreId="t-sc"
+					id="marque-logcard"
+					titreId="t-logcard"
 					theme="blanc"
 					largeur="flex-[1_1_300px]"
-					logo={{ image: logoSupportConnecte, alt: 'Support Connecté', classe: 'max-h-9' }}
+					logo={{ image: logoLogcard, alt: 'LogCard', classe: 'max-h-9' }}
 					categorie="Cartes digitales et NFC"
-					point="bg-[#e00818]"
-					badge="Nouvelle version bientôt en ligne"
-					titre="Cartes digitales et supports connectés"
-					texte="Cartes NFC, stickers QR, panneaux et textiles."
-					poles={['informatique', 'impression']}
-					lien={{ libelle: 'Visiter le site web', href: siteSupportConnecte }}
+					point="bg-[#1d7f58]"
+					badge="Bientôt en ligne"
+					titre="La carte de visite digitale qui ramène des clients"
+					texte="Carte NFC personnalisée, vitrine métier et suivi des prospects, payable par Wave ou Orange Money."
+					poles={['informatique', 'dispositifs']}
 				/>
 			</div>
 
@@ -103,7 +106,7 @@ const siteSupportConnecte = site.supportConnecteUrl || '#site-support-connecte';
 					point="bg-ambre"
 					titre="Pour que la mémoire ne se perde pas"
 					texte="Un musée virtuel, puis un lieu ouvert au public, consacré à la mémoire de la traite négrière, autour de l’œuvre de l’artiste Lamine Barro."
-					poles={['informatique', 'communication', 'impression']}
+					poles={['informatique', 'audiovisuel', 'communication', 'dispositifs']}
 				/>
 			</div>
 		</div>

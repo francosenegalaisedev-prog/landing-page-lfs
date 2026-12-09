@@ -1,135 +1,112 @@
-/** Les quatre pôles de la maison mère, dans l'ordre des onglets. */
+/** Les cinq pôles de benn, dans l'ordre des onglets. */
 
-export type PoleId = 'marketing' | 'communication' | 'informatique' | 'impression';
+export type PoleId = 'marketing' | 'audiovisuel' | 'communication' | 'dispositifs' | 'informatique';
 
-export interface BlocPole {
-	poleCouleur?: 'marketing' | 'communication' | 'informatique' | 'audiovisuel' | 'impression';
+export interface Pole {
+	id: PoleId;
+	numero: string;
+	nom: string;
 	surtitre: string;
 	/** Titre du panneau ; la fin (titreAccent) s'affiche en italique, dans la couleur du pôle. */
 	titre: string;
 	titreAccent: string;
 	texte: string;
-}
-
-export interface Pole extends BlocPole {
-	id: PoleId;
-	numero: string;
-	nom: string;
-	nomCourt: string;
 	services: string[];
-	icone: 'courbe' | 'porte-voix' | 'code' | 'camera' | 'phygital';
-	/** Sous-pôles affichés dans le même panneau avant la liste commune des services. */
-	sousPoles?: BlocPole[];
+	icone: 'courbe' | 'camera' | 'porte-voix' | 'carte-nfc' | 'code';
 }
 
 export const poles: Pole[] = [
 	{
 		id: 'marketing',
 		numero: '01',
-		nom: 'Marketing & phygital',
-		nomCourt: 'Marketing & phygital',
-		surtitre: 'Pôle marketing & phygital',
-		titre: 'Des décisions fondées, ',
-		titreAccent: 'une\u00a0croissance mesurée.',
-		texte: 'Positionnement, plateformes de marque et campagnes\u00a0: chaque décision s’appuie sur l’analyse, chaque résultat est mesuré.',
+		nom: 'Marketing phygital',
+		surtitre: 'Pôle marketing phygital',
+		titre: 'Attirer, convertir et fidéliser, ',
+		titreAccent: 'sur tous les canaux.',
+		texte: 'Faire venir, faire acheter, faire revenir, et savoir ce qui marche.',
 		services: [
-			'Positionnement et plateformes de marque',
-			'Études et benchmark',
-			'Plan marketing',
-			'Marketing digital',
-			'Campagnes et lancements',
-			'Acquisition et fidélisation',
-			'Mesure de la performance',
+			'Étude du besoin',
+			'Étude de marché',
+			'Analyse terrain',
+			'Business model',
+			'Plan d’action',
+			'Campagnes sponsorisées',
+			'Marketing opérationnel',
 		],
 		icone: 'courbe',
 	},
 	{
-		id: 'communication',
+		id: 'audiovisuel',
 		numero: '02',
-		nom: 'Communication & audiovisuel',
-		nomCourt: 'Communication & audiovisuel',
-		surtitre: 'Pôle communication & audiovisuel',
-		titre: 'Une marque claire, ',
-		titreAccent: 'une\u00a0voix qui porte.',
-		texte: 'Nous construisons l’image des marques et des institutions, et la faisons vivre au quotidien, en ligne comme sur le terrain.',
-		sousPoles: [
-			{
-				poleCouleur: 'communication',
-				surtitre: 'Communication',
-				titre: 'Une marque claire, ',
-				titreAccent: 'une\u00a0voix qui porte.',
-				texte: 'Nous construisons l’image des marques et des institutions, et la faisons vivre au quotidien, en ligne comme sur le terrain.',
-			},
-			{
-				poleCouleur: 'audiovisuel',
-				surtitre: 'Audiovisuel',
-				titre: 'Des images qui racontent, ',
-				titreAccent: 'des\u00a0vidéos qui marquent.',
-				texte: 'De la pré-production à la production finale, nous donnons vie aux marques et aux institutions.',
-			},
-		],
+		nom: 'Audiovisuel',
+		surtitre: 'Pôle audiovisuel',
+		titre: 'Faire connaître, valoriser ',
+		titreAccent: 'et diffuser vos messages.',
+		texte: 'Photo, vidéo, drone, radio et télévision\u00a0: des images qui donnent envie.',
 		services: [
-			'Identité de marque et direction artistique',
-			'Stratégie de communication',
-			'Communication institutionnelle',
+			'Shooting produit et e-commerce',
+			'Shooting corporate',
+			'Spot publicitaire et vidéo corporate',
+			'Prises de vue par drone',
+			'Spots radio et télévisés',
+			'Présentateur ou présentatrice',
+		],
+		icone: 'camera',
+	},
+	{
+		id: 'communication',
+		numero: '03',
+		nom: 'Communication',
+		surtitre: 'Pôle communication et community management',
+		titre: 'Créer une marque ',
+		titreAccent: 'cohérente et reconnaissable.',
+		texte: 'Logo et charte graphique, création digitale, objets et textile, réseaux sociaux et page Google Business\u00a0: une marque qu’on reconnaît partout.',
+		services: [
+			'Logo et charte graphique',
+			'Création digitale',
 			'Community management',
-			'Rédaction et contenus',
-			'Supports de communication',
-			'Films institutionnels',
-			'Vidéos de marque',
-			'Reportages',
-			'Photographie',
-			'Formats courts',
-			'Motion design',
-			'Post-production',
-			'Numérisation 3D',
-			'Contenus événementiels',
+			'Page Google Business',
+			'Objets et textile',
 		],
 		icone: 'porte-voix',
 	},
 	{
-		id: 'informatique',
-		numero: '03',
-		nom: 'Pôle informatique',
-		nomCourt: 'Pôle informatique',
-		surtitre: 'Pôle informatique',
-		titre: 'Sites web et applications, ',
-		titreAccent: 'de\u00a0l’idée à la maintenance.',
-		texte: 'Nous concevons, développons, mettons en ligne et maintenons des sites, des applications et des outils numériques sur mesure.',
+		id: 'dispositifs',
+		numero: '04',
+		nom: 'Dispositifs phygitaux',
+		surtitre: 'Pôle dispositifs phygitaux',
+		titre: 'Connecter vos espaces physiques ',
+		titreAccent: 'à vos services digitaux.',
+		texte: 'Stickers et cartes NFC, chevalets, bâches, kakémonos, enseignes et objets connectés\u00a0: vos supports ouvrent vos contenus, d’un simple scan.',
 		services: [
-			'Sites vitrines et e-commerce',
-			'Plateformes et portails',
-			'Refonte de site',
-			'Applications iOS et Android',
-			'Applications métier',
-			'API et intégrations',
-			'Hébergement et domaines',
+			'Supports connectés',
+			'Impression grand format',
+			'Objets connectés',
+			'Chevalets et stickers QR',
+			'Supports d’accueil et de service',
+			'Impression et encodage à l’atelier',
 		],
-		icone: 'code',
+		icone: 'carte-nfc',
 	},
 	{
-		id: 'impression',
-		numero: '04',
-		nom: 'Impression & branding',
-		nomCourt: 'Impression & branding',
-		surtitre: 'Pôle impression & branding',
-		titre: 'Le digital prend forme, ',
-		titreAccent: 'en\u00a0vrai.',
-		texte: 'Notre atelier imprime et personnalise les supports, de la bâche au mug, et les relie au numérique\u00a0: supports connectés, bornes interactives, espaces de marque.',
+		id: 'informatique',
+		numero: '05',
+		nom: 'Développement informatique',
+		surtitre: 'Pôle développement informatique',
+		titre: 'Construire, intégrer ',
+		titreAccent: 'et sécuriser vos outils numériques.',
+		texte: 'Landing pages, sites vitrines, sites marchands, applications web et mobiles, IA et chatbots\u00a0: des outils rapides, simples, à vous.',
 		services: [
-			'Bâches et kakémonos',
-			'Affiches grand format',
-			'Textile et goodies',
-			'Stickers découpés',
-			'Supports connectés NFC et QR',
-			'Bornes et écrans interactifs',
-			'Expériences immersives',
-			'Stands et espaces de marque',
+			'Landing page',
+			'Site vitrine',
+			'Site marchand',
+			'Application web et mobile',
+			'Développement IA et chatbot',
 		],
-		icone: 'phygital',
+		icone: 'code',
 	},
 ];
 
 export function nomDuPole(id: PoleId): string {
-	return poles.find((pole) => pole.id === id)?.nomCourt ?? id;
+	return poles.find((pole) => pole.id === id)?.nom ?? id;
 }
