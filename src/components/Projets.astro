@@ -4,6 +4,7 @@ import logoLogcard from '../assets/marques/logcard-horizontal.svg';
 import logoNekk from '../assets/marques/nekk-carte.webp';
 import logoTeranga from '../assets/marques/teranga-immobilier-blanc.png';
 import CarteProjet from './CarteProjet.astro';
+import Icone from './Icone.astro';
 import PastillesPoles from './PastillesPoles.astro';
 ---
 
@@ -42,6 +43,12 @@ import PastillesPoles from './PastillesPoles.astro';
 							Concevoir et déployer des expériences qui relient vos lieux à vos outils numériques. Son agence de Saly conçoit, imprime, encode et pose.
 						</p>
 						<PastillesPoles poles={['marketing', 'audiovisuel', 'communication', 'dispositifs', 'informatique']} theme="noir" />
+						<a href="https://benn.sn" class="inline-flex min-h-11 items-center gap-2.5 text-[15px] font-semibold text-white">
+							Visiter le site web
+							<span aria-hidden="true" class="flex size-8 items-center justify-center rounded-lg bg-creme text-noir">
+								<Icone nom="fleche" class="size-4" />
+							</span>
+						</a>
 					</div>
 					<div class="flex min-w-0 flex-[0_1_220px] flex-col items-start gap-3">
 						<!-- Les cinq fûts de benn, dans l'ordre du logo (teintes pour fond sombre) -->
